@@ -104,4 +104,4 @@ CI ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) รัน test
 ## ไฟล์ที่ไม่ได้ใช้งานแล้ว
 
 `railway.toml`, `vercel.json`, `Dockerfile`, `docker-compose.yml`, `nginx/`, `pages-deploy/`, `rebuild.py` — ระบบจริงอยู่บน
-Render · เอกสารเก่า `STATUS.md`, `BACKTEST_RESULTS.md` มีตัวเลขที่ยังไม่ได้ทดสอบกับข้อมูลจริง (ห้ามนำไปอ้าง)
+Render · เอกสารเก่า `STATUS.md` มีตัวเลขที่ยังไม่ได้ทดสอบกับข้อมูลจริง (ห้ามนำไปอ้าง) · `BACKTEST_RESULTS.md` เป็นบันทึกว่าผลช่วงต้นแบบมาจากข้อมูลจำลอง

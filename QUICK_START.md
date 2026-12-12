@@ -290,7 +290,7 @@ Expected:
 
 - [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) — Detailed step-by-step
 - [DEPLOYMENT.md](DEPLOYMENT.md) — Original deployment guide
-- [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md) — Test results
+- [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md) — ผลรันบนข้อมูลจำลอง (ไม่ใช่การทดสอบย้อนหลัง)
 
 ---
 

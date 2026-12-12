@@ -31,7 +31,7 @@
 - [x] DEPLOYMENT.md (step-by-step guide)
 - [x] PRODUCTION_CHECKLIST.md (6-phase plan)
 - [x] QUICK_START.md (1-hour guide)
-- [x] BACKTEST_RESULTS.md (test report)
+- [x] BACKTEST_RESULTS.md (prototype run on simulated data, not a backtest)
 - [x] deploy.sh (automation script)
 - [x] railway.toml + vercel.json (configs ready)
 
@@ -87,7 +87,7 @@ c:\GEOai\
 ├── DEPLOYMENT.md                        # Deployment guide
 ├── PRODUCTION_CHECKLIST.md              # 6-phase checklist
 ├── QUICK_START.md                       # 1-hour quick guide
-├── BACKTEST_RESULTS.md                  # Test results
+├── BACKTEST_RESULTS.md                  # Simulated-data run (not a backtest)
 ├── STATUS.md                            # This file
 ├── deploy.sh                            # Automation script
 ├── railway.toml                         # Railway build config
@@ -231,7 +231,7 @@ See [QUICK_START.md](QUICK_START.md) Section 1 for how to collect these.
 | [QUICK_START.md](QUICK_START.md) | 1-hour deployment guide | Users, Ops |
 | [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) | Detailed 6-phase plan | Users, Tech Lead |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Original deployment guide | Developers |
-| [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md) | Test results + analysis | Farmers, Managers |
+| [BACKTEST_RESULTS.md](BACKTEST_RESULTS.md) | Prototype run on simulated data; not citable | Team |
 | [STATUS.md](STATUS.md) | This status report | Everyone |
 
 ---
