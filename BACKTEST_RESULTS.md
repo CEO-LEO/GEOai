@@ -137,12 +137,8 @@
 
 ## Model Validation
 
-**ML Model Used:** RandomForest Regressor v3  
-**Key Features (by importance):**
-1. NDVI: 60.7% (vegetation health)
-2. Soil Water Content (VV): 13.9%
-3. SWAB Index: 13.5%
-4. Other factors: 11.9%
+**ML Model:** RandomForest Regressor v3, trained on synthetic data only. Not used for farmer results.  
+Feature importance is not reported: it reflects the hand-written rules that generated the synthetic data, not real orchards.
 
 **Confidence Metrics:** not measured — there is no real harvest data to compare against.
 (The earlier "83% agreement" compared the ML model with the system's own formula, which says nothing about real-world accuracy.)
