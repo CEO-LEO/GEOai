@@ -67,6 +67,20 @@ class TestValidationApi:
         assert row["role"] == "farmer" and row["scope"] == "point" and row["lat"] == 13.5
         assert len(row["context"]["big"]) == 60 and isinstance(row["context"]["nested"], str)
 
+    async def test_point_values_are_all_kept(self, client):
+        # ค่าชุดเต็มที่แอปส่ง (pointContext + sample + flag) — flag อยู่ท้ายสุด ต้องไม่ถูกตัด
+        context = {"rel": 0.21, "status": "wet", "vv": -7.4, "swab": 0.36, "ndwi": -0.12, "bsi": 0.05,
+                   "slope": 2.3, "sink": False, "raised_bed": False, "interim": True, "n_points": 120,
+                   "n_wet": 14, "sample": True, "flag": "none"}
+        with patch("main.get_plot_by_id", new_callable=AsyncMock, return_value=PLOT), \
+             patch("main.insert_validation", new_callable=AsyncMock, return_value={"id": 1}) as ins, \
+             patch("main.log_event", new_callable=AsyncMock):
+            resp = await client.post("/plots/U1/5/validations", headers=auth_as("U1"), json={
+                "scope": "point", "problem": "wet_spot", "answer": "true", "lat": 13.5, "lng": 99.9,
+                "context": context})
+        assert resp.status_code == 200
+        assert ins.await_args.args[0]["context"] == context
+
     async def test_point_needs_coordinates(self, client):
         resp = await client.post("/plots/U1/5/validations", headers=auth_as("U1"),
                                  json={"scope": "point", "problem": "wet_spot", "answer": "true"})

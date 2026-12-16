@@ -1710,7 +1710,7 @@ def _clean_context(ctx: dict | None) -> dict | None:
     if not ctx:
         return None
     return {str(k)[:30]: (v if isinstance(v, (int, float, bool)) or v is None else str(v)[:60])
-            for k, v in list(ctx.items())[:12]}
+            for k, v in list(ctx.items())[:20]}
 
 
 @app.post("/plots/{user_id}/{plot_id}/validations")

@@ -1787,6 +1787,20 @@
              drought: ["dry_spot", "high"], dry: ["dry_spot", "medium"] }[p.status] || null;
   }
 
+  // ค่าของจุดนี้ ณ ตอนที่ผู้ใช้ตอบ เก็บคู่คำตอบภาคสนาม — เป็นหลักฐานว่าผู้ใช้เห็นอะไร แม้สูตรจะเปลี่ยนภายหลัง
+  // n_points / n_wet = จำนวนจุดทั้งแปลงและจุดที่ถูกชี้ (ใช้ถ่วงน้ำหนักตอนคิด recall) · ค่าแบนทั้งหมด server ไม่รับ object ซ้อน
+  function pointContext(p) {
+    if (!p) return {};
+    const kinds = gridPointsData.map(q => pointProblem(q)?.[0]);
+    const rel = gridNormalizer ? gridNormalizer(p.swab_index) - gridRelMedian : null;
+    return {
+      rel: rel == null ? null : Math.round(rel * 100) / 100, status: p.status || null,
+      vv: p.soil_moisture_vv ?? null, swab: p.swab_index ?? null, ndwi: p.ndwi ?? null, bsi: p.bsi ?? null,
+      slope: p.slope_deg ?? null, sink: gridSinkPoints.has(p), raised_bed: gridRaised, interim: RISK_INTERIM,
+      n_points: kinds.length, n_wet: kinds.filter(k => k === "wet_spot" || k === "water_collect").length,
+    };
+  }
+
   function recCardHtml(r) {
     return `<div class="rec-card">
       <div class="rec-title">${escHtml(r.title)}</div>
@@ -1894,24 +1908,21 @@
         ${gridPlotId && window.volunteerBlocksHtml ? window.volunteerBlocksHtml(true) : ""}
         <div class="form-hint">📍 ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}${gridRaised ? `<br>${escHtml(RAISED_BED_NOTE)}` : ""}</div>`);
       if (gridPlotId) {
-        const rel = gridNormalizer ? gridNormalizer(p.swab_index) - gridRelMedian : null;
+        const context = pointContext(p);
         window.bindValidation?.(document.getElementById("point-sheet-body"), {
-          plotId: gridPlotId, scope: "point", problem: prob[0], severity: prob[1], lat: p.lat, lng: p.lng,
-          context: { rel: rel == null ? null : Math.round(rel * 100) / 100, status: p.status || null,
-                     interim: RISK_INTERIM, raised_bed: gridRaised, sink: gridSinkPoints.has(p) } });
+          plotId: gridPlotId, scope: "point", problem: prob[0], severity: prob[1], lat: p.lat, lng: p.lng, context });
         window.bindVolunteerBlocks?.(document.getElementById("point-sheet-body"),
-          { plotId: gridPlotId, scope: "point", lat: p.lat, lng: p.lng, context: { rel: rel == null ? null : Math.round(rel * 100) / 100 } },
+          { plotId: gridPlotId, scope: "point", lat: p.lat, lng: p.lng, context },
           prob[0]);
       }
       return true;
     }
     // เกษตรกรอาสา: จุดที่ระบบไม่ได้ชี้ก็ตอบได้ (ใช้วัดว่าระบบพลาดแค่ไหน) — คนอื่นเห็นข้อความสั้นเหมือนเดิม
     if (gridPlotId && window.isVolunteerTester?.()) {
-      const rel = gridNormalizer ? gridNormalizer(p.swab_index) - gridRelMedian : null;
       showPointSheet(`<h3>📍 จุดนี้ระบบไม่ได้เตือนอะไร</h3>${window.volunteerBlocksHtml(false)}
         <div class="form-hint">📍 ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}</div>`);
       window.bindVolunteerBlocks?.(document.getElementById("point-sheet-body"),
-        { plotId: gridPlotId, scope: "point", lat: p.lat, lng: p.lng, context: { rel: rel == null ? null : Math.round(rel * 100) / 100 } },
+        { plotId: gridPlotId, scope: "point", lat: p.lat, lng: p.lng, context: pointContext(p) },
         "none");
       return true;
     }
@@ -2053,7 +2064,8 @@
             showPointSheet(`<h3>🎲 จุดที่ ${pt.stratum} (สุ่มให้ตรวจ)</h3>${window.volunteerBlocksHtml(false)}
               <div class="form-hint">📍 ${pt.lat.toFixed(6)}, ${pt.lng.toFixed(6)}</div>`);
             window.bindVolunteerBlocks?.(document.getElementById("point-sheet-body"),
-              { plotId: gridPlotId, scope: "point", lat: pt.lat, lng: pt.lng, sampleId, context: { sample: true } }, pt.flag);
+              { plotId: gridPlotId, scope: "point", lat: pt.lat, lng: pt.lng, sampleId,
+                context: { ...pointContext(findNearestGridPoint(pt.lat, pt.lng)), sample: true } }, pt.flag);
           },
         });
       });
