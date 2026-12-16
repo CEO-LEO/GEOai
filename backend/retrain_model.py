@@ -4,6 +4,9 @@ retrain_model.py — Gap 5: Retrain RandomForestRegressor ด้วยข้อ�
 รัน: python retrain_model.py
 ต้องการ env vars: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
 บันทึกโมเดลใหม่เป็น durian_yield_model_v4.pkl
+
+สถานะ: สคริปต์รุ่นเก่า ทายผลผลิต (กก./ไร่) จาก 8 ตัวแปร ไม่ใช่ความเสี่ยงรากเน่า และแอปไม่ได้เรียกใช้
+สัดส่วนตัวแปรความเสี่ยงใช้ variable_weights.py แทน — ห้ามอ้าง feature importance จากไฟล์นี้เป็นสัดส่วนความเสี่ยง
 """
 
 import os
